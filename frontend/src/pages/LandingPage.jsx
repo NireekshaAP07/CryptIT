@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { RiShieldCheckLine, RiQrCodeLine, RiRobot2Line, RiDatabase2Line,
-         RiLockLine, RiEyeLine, RiArrowRightLine, RiGithubLine } from 'react-icons/ri'
+import {
+  RiShieldCheckLine, RiQrCodeLine, RiRobot2Line, RiDatabase2Line,
+  RiLockLine, RiEyeLine, RiArrowRightLine, RiGithubLine
+} from 'react-icons/ri'
 
 const features = [
   { icon: RiShieldCheckLine, title: 'Multi-Layer Crypto', desc: 'SHA-256, double SHA-256, AES encryption, and RSA digital signatures protect every certificate.', color: 'cyber' },
@@ -56,20 +58,16 @@ export default function LandingPage() {
       {/* ─── Hero ──────────────────────────────────────────────────────────── */}
       <section className="relative pt-24 pb-32 px-6 md:px-16 text-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyber-500/10 border border-cyber-500/20 text-cyber-400 text-xs font-mono uppercase tracking-widest mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyber-400 animate-pulse" />
-            Powered by Gemini AI + Blockchain
-          </div>
+
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 leading-tight">
-            <span className="text-white">AI-Powered</span><br />
             <span className="gradient-text">Cryptographic</span><br />
             <span className="text-white">Certificate Verification</span>
           </h1>
 
           <p className="text-white/50 text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed">
-            The world's most advanced certificate security system — combining steganography, 
-            SHA-256 cryptography, RSA signatures, blockchain ledger, and Gemini AI forensic analysis 
+            The world's most advanced certificate security system — combining steganography,
+            SHA-256 cryptography, RSA signatures, blockchain ledger, and Gemini AI forensic analysis
             to eliminate certificate fraud permanently.
           </p>
 

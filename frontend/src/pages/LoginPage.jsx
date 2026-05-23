@@ -7,8 +7,8 @@ import { RiShieldCheckLine, RiMailLine, RiLockLine, RiEyeLine, RiEyeOffLine, RiA
 
 export default function LoginPage() {
   const { login } = useAuth()
-  const navigate   = useNavigate()
-  const [form, setForm]   = useState({ email: '', password: '' })
+  const navigate = useNavigate()
+  const [form, setForm] = useState({ email: '', password: '' })
   const [showPwd, setShowPwd] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -41,7 +41,7 @@ export default function LoginPage() {
 
           {/* Logo */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-cyber-600 to-neon-purple mb-4 shadow-neon-blue">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-cyber-600 to-neon-purple mb-4 ">
               <RiShieldCheckLine className="text-white text-2xl" />
             </div>
             <h1 className="font-display font-bold text-2xl text-white">Welcome back</h1>

@@ -37,41 +37,41 @@ const analyzeCertificateAuthenticity = async (templateImagePath, uploadedImagePa
     const templatePart = imageToGenerativePart(templateImagePath, getMimeType(templateImagePath));
     const uploadedPart = imageToGenerativePart(uploadedImagePath, getMimeType(uploadedImagePath));
 
-    //     const prompt = `You are a forensic document authentication expert and AI-powered certificate verification system.
+    const prompt = `You are a forensic document authentication expert and AI-powered certificate verification system.
 
-    // You are comparing two certificate images:
-    // - IMAGE 1: The ORIGINAL college certificate template (ground truth)
-    // - IMAGE 2: The certificate uploaded for verification (claimed to be genuine)
+    You are comparing two certificate images:
+    - IMAGE 1: The ORIGINAL college certificate template (ground truth)
+    - IMAGE 2: The certificate uploaded for verification (claimed to be genuine)
 
-    // Perform a deep forensic analysis and compare them across ALL of the following dimensions:
+    Perform a deep forensic analysis and compare them across ALL of the following dimensions:
 
-    // 1. **Typography Analysis**: Font family, font size, font weight, character spacing, line height
-    // 2. **Layout Structure**: Text alignment, margin consistency, element positioning, column structure
-    // 3. **Visual Elements**: Seal/logo position and clarity, signature placement and authenticity, decorative borders
-    // 4. **Color Analysis**: Background color, text color, seal color — look for inconsistencies
-    // 5. **Image Quality**: Resolution, compression artifacts, blur patterns, JPEG artifacts
-    // 6. **Text Content**: Look for altered text, replaced names, modified dates, changed grades
-    // 7. **Metadata Indicators**: Evidence of digital editing tools, layering artifacts, clone-stamp marks
-    // 8. **Pixel-Level Analysis**: Inconsistent noise patterns, edge sharpening around text, copy-paste regions
-    // 9. **Overall Document Integrity**: Does the document look naturally printed or digitally edited?
+    1. **Typography Analysis**: Font family, font size, font weight, character spacing, line height
+    2. **Layout Structure**: Text alignment, margin consistency, element positioning, column structure
+    3. **Visual Elements**: Seal/logo position and clarity, signature placement and authenticity, decorative borders
+    4. **Color Analysis**: Background color, text color, seal color — look for inconsistencies
+    5. **Image Quality**: Resolution, compression artifacts, blur patterns, JPEG artifacts
+    6. **Text Content**: Look for altered text, replaced names, modified dates, changed grades
+    7. **Metadata Indicators**: Evidence of digital editing tools, layering artifacts, clone-stamp marks
+    8. **Pixel-Level Analysis**: Inconsistent noise patterns, edge sharpening around text, copy-paste regions
+    9. **Overall Document Integrity**: Does the document look naturally printed or digitally edited?
 
-    // Based on your analysis, respond ONLY with valid JSON in the following exact format (no markdown, no extra text):
+    Based on your analysis, respond ONLY with valid JSON in the following exact format (no markdown, no extra text):
 
-    // {
-    //   "authenticityScore": <number 0-100, higher means more authentic>,
-    //   "tamperingConfidence": <number 0-100, higher means more likely tampered>,
-    //   "verdict": "<one of: AUTHENTIC, LIKELY_AUTHENTIC, SUSPICIOUS, LIKELY_FAKE, FAKE>",
-    //   "fontsMatch": <true|false>,
-    //   "layoutMatch": <true|false>,
-    //   "sealMatch": <true|false>,
-    //   "signatureLocationMatch": <true|false>,
-    //   "colorConsistency": <true|false>,
-    //   "suspiciousRegions": "<describe any suspicious areas or 'None detected'>",
-    //   "differenceSummary": "<summary of key differences found, or 'No significant differences detected'>",
-    //   "tamperingTraces": "<list any tampering evidence or 'No tampering traces detected'>",
-    //   "explanation": "<2-3 sentence professional explanation of the verification result>",
-    //   "recommendations": "<suggested follow-up actions or 'No further action required'>"
-    // }`;
+    {
+      "authenticityScore": <number 0-100, higher means more authentic>,
+      "tamperingConfidence": <number 0-100, higher means more likely tampered>,
+      "verdict": "<one of: AUTHENTIC, LIKELY_AUTHENTIC, SUSPICIOUS, LIKELY_FAKE, FAKE>",
+      "fontsMatch": <true|false>,
+      "layoutMatch": <true|false>,
+      "sealMatch": <true|false>,
+      "signatureLocationMatch": <true|false>,
+      "colorConsistency": <true|false>,
+      "suspiciousRegions": "<describe any suspicious areas or 'None detected'>",
+      "differenceSummary": "<summary of key differences found, or 'No significant differences detected'>",
+      "tamperingTraces": "<list any tampering evidence or 'No tampering traces detected'>",
+      "explanation": "<2-3 sentence professional explanation of the verification result>",
+      "recommendations": "<suggested follow-up actions or 'No further action required'>"
+    }`;
 
     const result = await model.generateContent([prompt, templatePart, uploadedPart]);
     const response = await result.response;

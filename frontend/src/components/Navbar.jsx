@@ -33,7 +33,7 @@ export default function Navbar() {
       <aside className="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 bg-dark-900/80 backdrop-blur-xl border-r border-white/5 z-40">
         {/* Logo */}
         <Link to="/dashboard" className="flex items-center gap-3 px-6 py-6 border-b border-white/5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyber-500 to-neon-purple flex items-center justify-center shadow-neon-blue">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyber-500 to-neon-purple flex items-center justify-center">
             <RiShieldCheckLine className="text-white text-lg" />
           </div>
           <div>

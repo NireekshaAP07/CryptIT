@@ -49,7 +49,7 @@ export default function RegisterPage() {
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-purple/50 to-transparent" />
 
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple to-cyber-600 mb-4 shadow-neon-purple">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple to-cyber-600 mb-4">
               <RiShieldCheckLine className="text-white text-2xl" />
             </div>
             <h1 className="font-display font-bold text-2xl text-white">Create Account</h1>
@@ -64,8 +64,8 @@ export default function RegisterPage() {
                 {roles.map(r => (
                   <button key={r.value} type="button" onClick={() => update('role', r.value)}
                     className={`flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${form.role === r.value
-                        ? 'bg-cyber-500/10 border-cyber-500/40 text-white'
-                        : 'bg-white/3 border-white/8 text-white/50 hover:border-white/20'}`}>
+                      ? 'bg-cyber-500/10 border-cyber-500/40 text-white'
+                      : 'bg-white/3 border-white/8 text-white/50 hover:border-white/20'}`}>
                     <div className="flex-1">
                       <p className="font-medium text-sm">{r.label}</p>
                       <p className="text-xs text-white/30 mt-0.5">{r.desc}</p>
