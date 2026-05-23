@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Root Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --neon-blue: #2abfdd63;
+  --neon-green: #00ff88;
+  --neon-purple: #bf5fff;
+  --neon-pink: #ff2d78;
+  --dark-bg: #020509;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark-950 text-white font-sans;
+  background-image: radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(191, 95, 255, 0.08) 0%, transparent 50%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060d15;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.6);
+}
+
+/* ─── Glass Card ─────────────────────────────────────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-cyber-500/30 hover:bg-white/10 hover:shadow-neon-blue hover:-translate-y-1;
+  }
+
+  .neon-border {
+    @apply border border-cyber-500/40;
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.05);
+  }
+
+  .neon-border-green {
+    @apply border border-neon-green/40;
+    box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.05);
+  }
+
+  .neon-border-red {
+    @apply border border-neon-pink/40;
+    box-shadow: inset 0 0 20px rgba(255, 45, 120, 0.05);
+  }
+
+  .btn-primary {
+    @apply relative px-6 py-3 bg-gradient-to-r from-cyber-500 to-cyber-500 text-white font-semibold rounded-xl hover:from-cyber-500 hover:to-cyber-400 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/5 border border-white/10 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-cyber-500/40 transition-all duration-300;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 text-white font-semibold rounded-xl hover:from-red-500 hover:to-pink-500 transition-all duration-300 shadow-neon-red;
+  }
+
+  .btn-success {
+    @apply px-6 py-3 bg-gradient-to-r from-emerald-600 to-green-500 text-white font-semibold rounded-xl hover:from-emerald-500 hover:to-green-400 transition-all duration-300 shadow-neon-green;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-cyber-500/60 focus:bg-white/10 focus:ring-1 focus:ring-cyber-500/30 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-white/70 mb-2;
+  }
+
+  .badge-genuine {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-fake {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .badge-modified {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+  }
+
+  .badge-pending {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30;
+  }
+
+  .section-title {
+    @apply text-3xl font-display font-bold bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent;
+  }
+
+  .cyber-text {
+    @apply bg-gradient-to-r from-cyber-400 to-cyber-300 bg-clip-text text-transparent;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-400 via-neon-purple to-neon-pink bg-clip-text text-transparent;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2 hover:border-cyber-500/30 transition-all duration-300;
+  }
+
+  .hash-display {
+    @apply font-mono text-xs text-cyber-400 bg-dark-900 px-3 py-2 rounded-lg break-all border border-white/5;
+  }
+}
+
+/* ─── Cyber Grid Background ───────────────────────────────────────────────────── */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Glow Effects ───────────────────────────────────────────────────────────── */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(255, 45, 120, 0.5);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(191, 95, 255, 0.5);
+}
+
+/* ─── Scan Line Animation ─────────────────────────────────────────────────────── */
+.scan-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  animation: scan 2.5s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+/* ─── Matrix Rain Effect ──────────────────────────────────────────────────────── */
+.matrix-char {
+  animation: matrixFade 2s ease-in-out infinite;
+  color: var(--neon-green);
+  opacity: 0.6;
+}
+
+@keyframes matrixFade {
+
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* ─── Gradient Borders ───────────────────────────────────────────────────────── */
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(191, 95, 255, 0.4));
+  z-index: -1;
+}
+
+/* ─── Loading States ──────────────────────────────────────────────────────────── */
+.skeleton {
+  @apply animate-pulse bg-white/5 rounded-lg;
+}
+
+/* ─── Chart Overrides ─────────────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(6, 13, 21, 0.95) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 0.75rem !important;
+}
